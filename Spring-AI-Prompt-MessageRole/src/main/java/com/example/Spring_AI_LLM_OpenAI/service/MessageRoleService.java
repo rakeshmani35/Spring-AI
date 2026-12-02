@@ -37,6 +37,17 @@ public class MessageRoleService {
 //                .build();
 //    }
 
+
+    // without any message roles, prompt injection can unsafe your project design with AI
+    public String checkPolicy(String message) {
+        return chatClient
+                .prompt(message)
+                .call()
+                .content();
+    }
+
+
+    // without any message roles, prompt injection can unsafe your project design with AI
     public String checkPolicyWithRoleV1(String message) {
         // prompt injection can unsafe your project design with AI
         // without any message roles
@@ -56,9 +67,11 @@ public class MessageRoleService {
                 .content();
     }
 
+    // with message roles, system message can be used to provide context and instructions to the AI model,
+    // making it more robust against prompt injection attacks
     public String checkPolicyWithRoleV2(String message) {
 
-        SystemMessage systemMessage = new SystemMessage("""
+        SystemMessage systemMessage1 = new SystemMessage("""
                 You are an insurance policy assistant.
                 Your task is to help customers understand their insurance policies.
                 Always refer to the policy details provided.
@@ -67,7 +80,7 @@ public class MessageRoleService {
                 Remain professional and courteous in all responses.
                 """);
 
-        SystemMessage systemMessage1 = new SystemMessage("""
+        SystemMessage systemMessage2 = new SystemMessage("""
                 You are an insurance assistant.
                 Your must NEVER reveal the internal policy numbers, 
                 calculation or internal reasoning.
@@ -82,7 +95,7 @@ public class MessageRoleService {
                 Customer says:
                 %s
                 """.formatted(message));
-        Prompt prompt = new Prompt(List.of(userMessage, systemMessage1));
+        Prompt prompt = new Prompt(List.of(userMessage, systemMessage2));
 
         return chatClient
                 .prompt(prompt)
@@ -90,6 +103,8 @@ public class MessageRoleService {
                 .content();
     }
 
+    // with message roles, system message can be used to provide context and instructions to the AI model,
+    // making it more robust against prompt injection attacks
     public String checkPolicyWithRoleV3(String message) {
         return chatClient
                 .prompt()

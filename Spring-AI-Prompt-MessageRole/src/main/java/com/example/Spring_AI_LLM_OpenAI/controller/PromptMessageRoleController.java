@@ -8,11 +8,11 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/openapi")
-public class MessageRoleContoller {
+public class PromptMessageRoleController {
 
     private final MessageRoleService messageRoleService;
 
-    public MessageRoleContoller(MessageRoleService messageRoleService) {
+    public PromptMessageRoleController(MessageRoleService messageRoleService) {
         this.messageRoleService = messageRoleService;
     }
 

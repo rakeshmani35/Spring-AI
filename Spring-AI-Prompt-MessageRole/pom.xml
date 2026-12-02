@@ -9,9 +9,9 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.example</groupId>
-	<artifactId>Spring-AI-LLM-OpenAI-MessageRole</artifactId>
+	<artifactId>Spring-AI-Prompt-MessageRole</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>Spring-AI-LLM-OpenAI-MessageRole</name>
+	<name>Spring-AI-Prompt-MessageRole</name>
 	<description>Demo project for Spring Boot AI</description>
 
 	<properties>

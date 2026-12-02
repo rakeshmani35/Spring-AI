@@ -20,6 +20,7 @@ public class OpenAIChatController {
 
     @GetMapping("/chat")
     public String chat(@RequestParam String message) {
+        System.out.println("Received message: " + message);
         return openAIChatService.chatWithOpenAILLM(message);
     }
 }

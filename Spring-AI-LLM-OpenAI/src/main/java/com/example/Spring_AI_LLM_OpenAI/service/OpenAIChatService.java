@@ -14,6 +14,7 @@ public class OpenAIChatService {
 
 
     public String chatWithOpenAILLM(String message) {
+        System.out.println("Received message service: " + message);
         return chatClient
                 .prompt(message)
                 .call()

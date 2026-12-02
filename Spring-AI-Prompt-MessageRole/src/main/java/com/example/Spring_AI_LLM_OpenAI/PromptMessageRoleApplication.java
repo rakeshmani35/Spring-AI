@@ -4,10 +4,10 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class OpenAiMessageRoleApplication {
+public class PromptMessageRoleApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(OpenAiMessageRoleApplication.class, args);
+		SpringApplication.run(PromptMessageRoleApplication.class, args);
 	}
 
 }
