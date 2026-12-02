@@ -1,13 +1,13 @@
-package com.example.Spring_AI_LLM_OpenAI;
+package com.example.spring.ai.prompt;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class SpringAIOpenAiPromptTemplateApplication {
+public class PromptTemplateApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(SpringAIOpenAiPromptTemplateApplication.class, args);
+		SpringApplication.run(PromptTemplateApplication.class, args);
 	}
 
 }

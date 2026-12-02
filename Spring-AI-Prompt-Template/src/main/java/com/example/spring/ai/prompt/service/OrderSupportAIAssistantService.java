@@ -1,4 +1,4 @@
-package com.example.Spring_AI_LLM_OpenAI.service;
+package com.example.spring.ai.prompt.service;
 
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.beans.factory.annotation.Autowired;

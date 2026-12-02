@@ -1,10 +1,10 @@
-package com.example.Spring_AI_LLM_OpenAI;
+package com.example.spring.ai.prompt;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class SpringAIOpenAiPromptTemplateApplicationTests {
+class PromptTemplateApplicationTests {
 
 	@Test
 	void contextLoads() {

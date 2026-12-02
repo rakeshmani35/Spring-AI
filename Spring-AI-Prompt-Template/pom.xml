@@ -9,9 +9,9 @@
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>com.example</groupId>
-    <artifactId>SpringAI-OpenAI-Prompt-Template</artifactId>
+    <artifactId>Spring-AI-Prompt-Template</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>SpringAI-OpenAI-Prompt-Template</name>
+    <name>Spring-AI-Prompt-Template</name>
     <description>Demo project for Spring Boot AI</description>
 
     <properties>

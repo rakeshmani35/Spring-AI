@@ -1,6 +1,6 @@
-package com.example.Spring_AI_LLM_OpenAI.controller;
+package com.example.spring.ai.prompt.controller;
 
-import com.example.Spring_AI_LLM_OpenAI.service.OrderSupportAIAssistantService;
+import com.example.spring.ai.prompt.service.OrderSupportAIAssistantService;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
