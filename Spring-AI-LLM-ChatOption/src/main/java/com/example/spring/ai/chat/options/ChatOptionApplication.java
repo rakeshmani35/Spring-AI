@@ -1,13 +1,13 @@
-package com.example.Spring_AI_LLM_OpenAI;
+package com.example.spring.ai.chat.options;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class SpringAiLlmOpenAiApplication {
+public class ChatOptionApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(SpringAiLlmOpenAiApplication.class, args);
+		SpringApplication.run(ChatOptionApplication.class, args);
 	}
 
 }

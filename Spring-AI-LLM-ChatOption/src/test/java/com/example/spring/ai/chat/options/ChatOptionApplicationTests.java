@@ -1,10 +1,10 @@
-package com.example.Spring_AI_LLM_OpenAI;
+package com.example.spring.ai.chat.options;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class SpringAiLlmOpenAiApplicationTests {
+class ChatOptionApplicationTests {
 
 	@Test
 	void contextLoads() {

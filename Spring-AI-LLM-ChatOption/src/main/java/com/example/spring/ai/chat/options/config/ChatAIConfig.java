@@ -1,4 +1,4 @@
-package com.example.Spring_AI_LLM_OpenAI.config;
+package com.example.spring.ai.chat.options.config;
 
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.prompt.ChatOptions;

@@ -1,6 +1,6 @@
-package com.example.Spring_AI_LLM_OpenAI.controller;
+package com.example.spring.ai.chat.options.controller;
 
-import com.example.Spring_AI_LLM_OpenAI.service.OpenAIChatOptionService;
+import com.example.spring.ai.chat.options.service.OpenAIChatOptionService;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
