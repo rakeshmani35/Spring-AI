@@ -16,14 +16,14 @@ public class ChatClientConfig {
     @Bean
     public ChatClient chatClient(ChatClient.Builder chatClientBuilder, ChatMemory chatMemory) {
 
-        Advisor loggerAdvisor= new SimpleLoggerAdvisor();
+        Advisor loggerAdvisor = new SimpleLoggerAdvisor();
 
-        Advisor memoryAdvisor=MessageChatMemoryAdvisor
+        Advisor memoryAdvisor = MessageChatMemoryAdvisor
                 .builder(chatMemory)
                 .build();
 
         return chatClientBuilder
-                .defaultAdvisors(List.of(loggerAdvisor,memoryAdvisor))
+                .defaultAdvisors(List.of(loggerAdvisor, memoryAdvisor))
                 .build();
     }
 }
