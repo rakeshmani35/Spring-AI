@@ -3,9 +3,11 @@ package com.example.spring.ai.structured.output.service;
 import com.example.spring.ai.structured.output.dto.TripPlan;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.prompt.ChatOptions;
+import org.springframework.ai.converter.BeanOutputConverter;
 import org.springframework.ai.converter.ListOutputConverter;
 import org.springframework.ai.converter.MapOutputConverter;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;
@@ -35,6 +37,7 @@ public class TripPlannerService {
                 .system(tripGuideTemplate) // Use the system message to provide the trip guide template
                 .user(message)
                 .call()
+//                .entity(new BeanOutputConverter<>(TripPlan.class)); // this is also works, but the below is more concise
                 .entity(TripPlan.class);
     }
 
@@ -52,6 +55,14 @@ public class TripPlannerService {
                 .user(message)
                 .call()
                 .entity(new MapOutputConverter());
+    }
+
+    public List<TripPlan> getCompleteTripPlan(String message) {
+        return chatClient
+                .prompt()// or if use prompt(message), then user(message) not needed
+                .user(message)
+                .call()
+                .entity(new ParameterizedTypeReference<List<TripPlan>>() {});
     }
 
 }

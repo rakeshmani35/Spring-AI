@@ -24,17 +24,22 @@ public class TripPlannerController {
     }
 
 
-    @GetMapping("/plan-trip")
+    @GetMapping("/trip-plan")
     public TripPlan getTripPlan(@RequestParam String message) {
         return tripPlannerService.getTripPlan(message);
     }
 
-    @GetMapping("/plan-spots")
+    @GetMapping("/complete-trip-plan")
+    public List<TripPlan> getCompleteTripPlan(@RequestParam String message) {
+        return tripPlannerService.getCompleteTripPlan(message);
+    }
+
+    @GetMapping("/trip-spots")
     public List<String> getTripSpots(@RequestParam String message) {
         return tripPlannerService.getTripSpots(message);
     }
 
-    @GetMapping("/plan-guide")
+    @GetMapping("/trip-guide")
     public Map<String, Object> getTripGuide(@RequestParam String message) {
         return tripPlannerService.getTripGuide(message);
     }
