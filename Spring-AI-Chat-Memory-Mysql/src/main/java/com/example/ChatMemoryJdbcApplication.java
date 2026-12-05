@@ -4,10 +4,10 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class SpringOpenaiDemoApplication {
+public class ChatMemoryJdbcApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(SpringOpenaiDemoApplication.class, args);
+		SpringApplication.run(ChatMemoryJdbcApplication.class, args);
 	}
 
 }
