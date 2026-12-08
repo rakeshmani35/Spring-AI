@@ -42,6 +42,7 @@ public class RAGController {
                         .build();
 
         // A - Augmentation
+        // convert the prompt into a search request (embedding vector) and retrieve similar documents from vector store
         List<Document> similarDocuments = vectorStore
                 .similaritySearch(searchRequest);
 
