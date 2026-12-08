@@ -26,6 +26,8 @@ spring:
 
   docker:
     compose:
+      enabled: true
+      lifecycle-management: start-and-stop
       stop:
         command: DOWN
       file:
