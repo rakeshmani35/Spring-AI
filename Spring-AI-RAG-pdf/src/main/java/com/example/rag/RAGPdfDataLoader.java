@@ -33,16 +33,19 @@ public class RAGPdfDataLoader {
         TikaDocumentReader documentReader = new TikaDocumentReader(pdfResource);
         List<Document> documents = documentReader.get();
 
+        // split the document into chunks of 20 tokens each, with a maximum of 200 chunks
         TextSplitter textSplitter = TokenTextSplitter.builder()
                 .withChunkSize(20)
                 .withMaxNumChunks(200)
                 .build();
 
+        // split the documents into chunks
         List<Document> documentChunks = textSplitter.split(documents);
+
         vectorStore.add(documentChunks);
     }
 
-// 100
-// 20 -> 5 chunks
-//10 -> 10 chunks - semantic search -
+// 100 lines content in my file
+// 20 token -> 5 chunks
+//10 token -> 10 chunks - semantic search -
 }

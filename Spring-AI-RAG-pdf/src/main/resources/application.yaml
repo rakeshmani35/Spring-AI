@@ -22,10 +22,16 @@ spring:
        initialize-schema: true
        host: localhost
        port: 6334
-       collection-name: rag-kb # collection name for RAG knowledge base
+       collection-name: rag-pdf-kb # collection name for RAG knowledge base
+
+#   docker:
+#     compose:
+#       enabled: false
 
   docker:
     compose:
+      enabled: true
+      lifecycle-management: start-and-stop
       stop:
         command: DOWN
       file:
