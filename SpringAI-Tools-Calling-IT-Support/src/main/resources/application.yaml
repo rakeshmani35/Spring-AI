@@ -1,0 +1,51 @@
+spring:
+  application:
+    name: SpringAI-Tools-Calling-IT-Support
+
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/mysql_db
+    username: root
+    password: root
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+
+
+  docker:
+    compose:
+      enabled: true
+      lifecycle-management: start-and-stop
+      start:
+        command: UP
+      #        skip: never # Always execute Compose startup, remove running containers at application stop.
+      stop:
+        command: DOWN
+      file: SpringAI-Tools-Calling-IT-Support/docker-compose.yml
+
+
+  ai:
+   openai:
+     api-key: ${OPENAI_API_KEY}
+
+
+
+logging:
+  level:
+    org:
+      springframework:
+        ai:
+          chat:
+            client:
+              advisor: DEBUG
+
+server:
+  port: 9292

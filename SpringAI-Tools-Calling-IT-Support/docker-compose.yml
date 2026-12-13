@@ -1,0 +1,16 @@
+name: spring-ai-tools-calling-it-support
+
+services:
+  mysql:
+    image: mysql:8.4
+#    container_name: common-mysql
+    environment:
+      MYSQL_DATABASE: mysql_db
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+volumes:
+  mysql_data:
