@@ -21,7 +21,7 @@ public class OpenAIChatService {
     public String askToAI(String message) {
         return chatClient
                 .prompt(message)
-                .tools(realtimeDataTool)
+                .tools(realtimeDataTool) // for demo purposes, added this place or can add it in the ChatClientConfig.java as default tool
                 .call()
                 .content();
     }

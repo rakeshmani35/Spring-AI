@@ -18,6 +18,7 @@ public class ChatClientConfig {
     public ChatClient chatClient(ChatClient.Builder chatClientBuilder) {
         Advisor loggerAdvisor = new SimpleLoggerAdvisor();
         return chatClientBuilder
+//                .defaultTools() // this is best practice to add default tools
                 .defaultAdvisors(List.of(loggerAdvisor))
                 .build();
     }
