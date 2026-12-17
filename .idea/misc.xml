@@ -14,7 +14,23 @@
         <option value="$PROJECT_DIR$/Spring-AI-RAG-pdf/pom.xml" />
         <option value="$PROJECT_DIR$/Spring-AI-RAG/pom.xml" />
         <option value="$PROJECT_DIR$/SpringAI-Tools-Calling/pom.xml" />
+        <option value="$PROJECT_DIR$/Spring-AI-Multiple-LLM-Docker/pom.xml" />
+        <option value="$PROJECT_DIR$/Spring-AI-Prompt-MessageRole/pom.xml" />
+        <option value="$PROJECT_DIR$/SpringAI-Prompt-Template/pom.xml" />
+        <option value="$PROJECT_DIR$/Spring-AI-Prompt-Template/pom.xml" />
+        <option value="$PROJECT_DIR$/Spring-AI-Advice/pom.xml" />
+        <option value="$PROJECT_DIR$/Spring-AI-Advisor/pom.xml" />
+        <option value="$PROJECT_DIR$/Spring-AI-Custom-Advisor/pom.xml" />
+        <option value="$PROJECT_DIR$/Spring-AI-Structured-Output/pom.xml" />
+        <option value="$PROJECT_DIR$/Spring-AI-RAG-Advance/pom.xml" />
+        <option value="$PROJECT_DIR$/Spring-AI-Tool-Calling/pom.xml" />
+        <option value="$PROJECT_DIR$/SpringAI-Tools-Calling-IT-Support/pom.xml" />
       </list>
+    </option>
+    <option name="ignoredFiles">
+      <set>
+        <option value="$PROJECT_DIR$/Spring-AI-Tool-Calling/pom.xml" />
+      </set>
     </option>
   </component>
   <component name="ProjectRootManager" version="2" languageLevel="JDK_17" default="true" project-jdk-name="17" project-jdk-type="JavaSDK">

@@ -2,35 +2,56 @@
 <project version="4">
   <component name="CompilerConfiguration">
     <annotationProcessing>
+      <profile default="true" name="Default" enabled="true" />
       <profile name="Maven default annotation processors profile" enabled="true">
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
+        <module name="Spring-AI-Structured-Output" />
         <module name="Spring-AI-LLM-OpenAI" />
-        <module name="Spring-AI-LLM-OpenAI-MessageRole" />
-        <module name="Spring-AI-LLM-Ollama" />
-        <module name="SpringAI-Tools-Calling" />
-        <module name="Spring-AI-Chat-Memory" />
+        <module name="Spring-AI-Advisor" />
         <module name="Spring-AI-RAG-pdf" />
-        <module name="Spring-AI-RAG" />
         <module name="Spring-AI-Chat-Memory-Mysql" />
         <module name="Spring-AI-LLM-ChatOption" />
-        <module name="SpringAI-OpenAI-Prompt-Template" />
+        <module name="SpringAI-Tools-Calling-IT-Support" />
+        <module name="Spring-AI-Prompt-MessageRole" />
+        <module name="Spring-AI-Custom-Advisor" />
+        <module name="Spring-AI-Prompt-Template" />
+        <module name="Spring-AI-RAG-Advance" />
+        <module name="SpringAI-Tools-Calling" />
+        <module name="Spring-AI-Multiple-LLM-Docker" />
+        <module name="Spring-AI-Chat-Memory" />
+        <module name="Spring-AI-RAG" />
+        <module name="Spring-AI-LLM-Ollama-Docker" />
       </profile>
     </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="Spring-AI-Advice" target="17" />
+      <module name="Spring-AI-Tool-Calling" target="17" />
+      <module name="SpringAI-OpenAI-Prompt-Template" target="17" />
+    </bytecodeTargetLevel>
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="Spring-AI-Advice" options="-parameters" />
+      <module name="Spring-AI-Advisor" options="-parameters" />
       <module name="Spring-AI-Chat-Memory" options="-parameters" />
       <module name="Spring-AI-Chat-Memory-Mysql" options="-parameters" />
+      <module name="Spring-AI-Custom-Advisor" options="-parameters" />
       <module name="Spring-AI-LLM-ChatOption" options="-parameters" />
-      <module name="Spring-AI-LLM-Ollama" options="-parameters" />
+      <module name="Spring-AI-LLM-Ollama-Docker" options="-parameters" />
       <module name="Spring-AI-LLM-OpenAI" options="-parameters" />
-      <module name="Spring-AI-LLM-OpenAI-MessageRole" options="-parameters" />
+      <module name="Spring-AI-Multiple-LLM-Docker" options="-parameters" />
+      <module name="Spring-AI-Prompt-MessageRole" options="-parameters" />
+      <module name="Spring-AI-Prompt-Template" options="-parameters" />
       <module name="Spring-AI-RAG" options="-parameters" />
+      <module name="Spring-AI-RAG-Advance" options="-parameters" />
       <module name="Spring-AI-RAG-pdf" options="-parameters" />
+      <module name="Spring-AI-Structured-Output" options="-parameters" />
+      <module name="Spring-AI-Tool-Calling" options="-parameters" />
       <module name="SpringAI-OpenAI-Prompt-Template" options="-parameters" />
       <module name="SpringAI-Tools-Calling" options="-parameters" />
+      <module name="SpringAI-Tools-Calling-IT-Support" options="-parameters" />
     </option>
   </component>
 </project>
