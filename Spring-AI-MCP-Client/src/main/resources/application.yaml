@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: Spring-AI-MCP-Client
+
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      chat:
+        options:
+          model: gpt-5.4-mini
+
+    mcp:
+      client:
+        enabled: true
+        type: SYNC
+        request-timeout: 10m # default is 20 minutes
+        stdio:
+          servers-configuration: 'classpath:/mcp-server-config.json'
+
+server:
+  port: 9292
+
+springdoc:
+  api-docs:
+    enabled: true
+    version: OPENAPI_3_0
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
