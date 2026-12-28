@@ -1,0 +1,50 @@
+server:
+  address: 127.0.0.1
+  port: ${SERVER_PORT:9292}
+
+spring:
+  application:
+    name: Spring-AI-MCP-Server-Database
+  ai:
+    mcp:
+      server:
+        name: transaction-investigation
+        version: 1.0.0
+        type: SYNC
+        protocol: STREAMABLE
+        instructions: "Investigate demo payment transactions using read-only tools. Report missing or incomplete evidence. Never retry a payment or claim a cause not supported by the returned records."
+        streamable-http:
+          mcp-endpoint: /mcp
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+  docker:
+    compose:
+      enabled: true
+      lifecycle-management: start-and-stop
+      start:
+        command: UP
+      #        skip: never # Always execute Compose startup, remove running containers at application stop.
+      stop:
+        command: DOWN
+      file: Spring-AI-MCP-Server-Database/compose.yaml
+
+app:
+  datasource:
+    mysql:
+      jdbc-url: ${MYSQL_URL:jdbc:mysql://127.0.0.1:3307/transaction_db?connectionTimeZone=UTC&connectTimeout=5000&socketTimeout=10000}
+      username: ${MYSQL_USER:transaction_reader}
+      password: ${MYSQL_PASSWORD:demo-reader-password}
+    postgres:
+      jdbc-url: ${POSTGRES_URL:jdbc:postgresql://127.0.0.1:5433/transaction_db?connectTimeout=5&socketTimeout=10}
+      username: ${POSTGRES_USER:transaction_reader}
+      password: ${POSTGRES_PASSWORD:demo-reader-password}
+
+springdoc:
+  api-docs:
+    enabled: true
+    version: OPENAPI_3_0
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
