@@ -1,0 +1,21 @@
+server:
+  address: 127.0.0.1
+  port: 9000
+
+spring:
+  application:
+    name: Spring-Authorization-Server
+
+# Local learning lab: override both passwords in IntelliJ environment variables.
+app:
+  security:
+    issuer: ${AUTH_ISSUER:http://localhost:9000}
+#    mcp-audience: ${MCP_AUDIENCE:http://127.0.0.1:9292/mcp}
+    mcp-audience: ${MCP_AUDIENCE:http://localhost:9292/mcp}
+    client-secret: ${MCP_TEST_CLIENT_SECRET:local-demo-client-secret}
+    user-password: ${MCP_DEMO_USER_PASSWORD:local-demo-user-password}
+
+logging:
+  level:
+    org.springframework.security: DEBUG
+    org.springframework.security.oauth2: DEBUG
