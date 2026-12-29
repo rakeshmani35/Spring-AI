@@ -35,32 +35,44 @@ Generally, this class configures:
 
 Fundamental purpose: JWT signing and cryptographic key management.
 
+
+Where are Header, Payload, Signature, Private Key and Public Key in your code?
+==============================================================================
+JWT component	   Your existing code
+------------      ------------------
+Public Key	        pair.getPublic()
+Private Key	        pair.getPrivate()
+Header	            Generated internally; your keyID() supplies the kid value
+Payload	            Generated internally; your accessTokenCustomizer() customizes the aud claim
+Signature	        Generated internally by the JWT encoder using the private key
+
  */
 
 @Configuration(proxyBeanMethods = false)
 public class JwtConfig {
 
-    // The JWK source is used to provide the public key to clients for JWT verification.
+    // jwkSource() generates the RSA key pair (public and private keys) and makes them available through JWKSource.
+    // Spring Authorization Server uses the private key from JWKSource to sign (generate) the JWT inform of header, payload and signature.
     @Bean
     JWKSource<SecurityContext> jwkSource() throws GeneralSecurityException {
-        KeyPairGenerator generator = KeyPairGenerator.getInstance("RSA");
-        generator.initialize(2048);
-        KeyPair pair = generator.generateKeyPair();
-        RSAKey key = new RSAKey.Builder((RSAPublicKey) pair.getPublic())
+        KeyPairGenerator generator = KeyPairGenerator.getInstance("RSA"); // RSA is an asymmetric cryptographic algorithm
+        generator.initialize(2048); // 2048-bit key pair.
+        KeyPair pair = generator.generateKeyPair(); // Generate the key pair (public & private keys).
+        RSAKey key = new RSAKey.Builder((RSAPublicKey) pair.getPublic()) // RSA JSON Web Key
                 .privateKey((RSAPrivateKey) pair.getPrivate())
                 .keyID(UUID.randomUUID().toString())
                 .build();
         return new ImmutableJWKSet<>(new JWKSet(key));
     }
 
-    // The JWT decoder is used to validate incoming JWTs, such as access tokens.
+    // The JWT decoder is used to validate incoming JWTs using public keys injected by JWKSource
+    // from the Spring Authorization Server.
     @Bean
     JwtDecoder jwtDecoder(JWKSource<SecurityContext> jwkSource) {
         return OAuth2AuthorizationServerConfiguration.jwtDecoder(jwkSource);
     }
 
-    // Both registered clients are dedicated to this MCP server in the lab.
-    // Attach the resource URI as aud; do not grant new scopes here.
+    // Customize the JWT payload before the token is signed and returned to the client.
     @Bean
     OAuth2TokenCustomizer<JwtEncodingContext> accessTokenCustomizer(
             @Value("${app.security.mcp-audience}") String audience) {
