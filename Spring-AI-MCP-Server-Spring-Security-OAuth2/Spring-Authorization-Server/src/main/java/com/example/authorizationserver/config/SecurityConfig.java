@@ -12,6 +12,32 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.LoginUrlAuthenticationEntryPoint;
 import org.springframework.security.web.util.matcher.MediaTypeRequestMatcher;
 
+/*
+Purpose: Configure how the Authorization Server secures its endpoints and authenticates users.
+
+Generally, this class configures:
+- Security filter chains
+- OAuth2 protocol endpoints
+- User authentication
+- Login page
+- Password encoder
+- Authentication and authorization rules
+- OpenID Connect support
+
+It also typically configures security rules for OAuth2 endpoints.
+       Endpoint	                            Purpose
+ ---------------------------             ----------------------
+/oauth2/authorize	                     Authorization request
+/oauth2/token	                         Access token request
+/oauth2/jwks	                         Public signing keys
+/oauth2/introspect	                     Token introspection
+/oauth2/revoke	                         Token revocation
+/login	                                 User login
+/.well-known/openid-configuration	     OIDC discovery metadata
+/.well-known/oauth-authorization-server	 OAuth2 discovery metadata
+
+ */
+
 @Configuration(proxyBeanMethods = false)
 public class SecurityConfig {
 
@@ -42,6 +68,9 @@ public class SecurityConfig {
 //        return http.build();
 //    }
 
+
+    // The browser login required by Authorization Code + PKCE.
+    // Keep CSRF protection enabled for form login.
     @Bean
     @Order(2)
     SecurityFilterChain loginChain(HttpSecurity http) throws Exception {

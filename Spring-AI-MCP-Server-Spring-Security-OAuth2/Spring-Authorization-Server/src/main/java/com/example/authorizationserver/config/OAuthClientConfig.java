@@ -21,6 +21,23 @@ import org.springframework.security.oauth2.server.authorization.settings.OAuth2T
 import org.springframework.security.oauth2.server.authorization.settings.TokenSettings;
 import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 
+/*
+Purpose: Define which client applications are allowed to communicate with the Authorization Server and under what conditions.
+
+Fundamental purpose: Client registration and configuration.
+
+Generally, this class configures:
+- Client ID
+- Client secret
+- Client authentication method
+- Authorization grant types
+- Redirect URIs
+- Scopes
+- PKCE requirement
+- Token expiration
+- Consent requirement
+ */
+
 @Configuration(proxyBeanMethods = false)
 public class OAuthClientConfig {
     @Bean
@@ -28,6 +45,7 @@ public class OAuthClientConfig {
         return new BCryptPasswordEncoder();
     }
 
+    // The user details service is used to authenticate users for the Authorization Code flow.
     @Bean
     UserDetailsService users(PasswordEncoder encoder,
                              @Value("${app.security.user-password}") String password) {
@@ -37,6 +55,7 @@ public class OAuthClientConfig {
                 .build());
     }
 
+    // The registered client repository is used to store and manage the registered OAuth2 clients.
     @Bean
     RegisteredClientRepository registeredClients(
             PasswordEncoder encoder,
@@ -124,6 +143,7 @@ public class OAuthClientConfig {
         return new InMemoryRegisteredClientRepository(testClient, pkceClient, mcpInspectorClient, intellijClient);
     }
 
+    // The authorization server settings define the issuer URL and other metadata for the OAuth2 endpoints.
     @Bean
     AuthorizationServerSettings authorizationServerSettings(
             @Value("${app.security.issuer}") String issuer) {
